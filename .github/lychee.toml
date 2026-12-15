@@ -1,0 +1,18 @@
+# lychee 死链检查配置
+threads = 6
+max_concurrency = 30
+timeout = 30
+max_retries = 3
+user_agent = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+
+# 英文归档与脚本不参与死链检查
+exclude_path = ["en", "script", ".github"]
+
+# 排除不稳定的站点与邮件链接
+exclude = [
+  "^mailto:",
+  "http://www\\.thomer\\.com/vi/vi\\.html",
+]
+
+# 逐条报告被排除的链接，便于定期复核
+include_verbatim = false

@@ -1,0 +1,23 @@
+name: file-name-check
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: 校验 SUMMARY.md 引用的文件与标题
+        run: python script/check_filenames.py
+
+      - name: 校验中英章节结构一致
+        run: python script/compare_structure.py
