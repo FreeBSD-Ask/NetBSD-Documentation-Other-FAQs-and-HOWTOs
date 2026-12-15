@@ -1,12 +1,15 @@
 # lychee 死链检查配置
 threads = 6
 max_concurrency = 30
+# man.netbsd.org 在并发连接下会提前断开，限制单主机并发
+host_concurrency = 1
+host_request_interval = "200ms"
 timeout = 30
 max_retries = 3
 user_agent = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
 
-# 英文归档与脚本不参与死链检查
-exclude_path = ["en", "script", ".github"]
+# 英文归档与脚本不参与死链检查（锚定目录，避免误伤含 en 字样的路径）
+exclude_path = ["(^|[/\\\\])(en|script|\\.github)[/\\\\]"]
 
 # 排除不稳定的站点与邮件链接
 exclude = [

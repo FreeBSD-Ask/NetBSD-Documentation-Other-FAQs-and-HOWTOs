@@ -151,7 +151,7 @@ python script/fetch_source.py
 | `mulu.yml` | push 修改 `SUMMARY.md`、手动 | 复制 `SUMMARY.md` 为 `mu-lu.md` |
 | `file-name-check.yml` | push、pull_request、手动 | 校验文件存在性、文件名与 H1，并比对中英结构 |
 | `markdown-lint.yml` | push、pull_request、手动 | markdownlint 检查 |
-| `links.yml` | 每周一、手动 | lychee 死链检查 |
+| `links.yml` | 手动 | lychee 死链检查 |
 
 ## 编写规范
 

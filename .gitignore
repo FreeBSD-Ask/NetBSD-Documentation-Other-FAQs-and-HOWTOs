@@ -184,5 +184,3 @@ cython_debug/
 __pycache__/
 /script/tmp/
 /script/*.log
-/en
-/script
